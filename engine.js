@@ -674,9 +674,9 @@ function drawRotateGuard() {
   pop();
   noStroke(); fill('#4a3f39');
   textAlign(CENTER, CENTER); textSize(19);
-  text('Vänd på iPaden', width / 2, height / 2 + 78);
+  text('Spelas med fördel på surfplatta', width / 2, height / 2 + 78);
   fillA('#a08e80', 255); textSize(12);
-  text('spelet är gjort för iPad', width / 2, height / 2 + 104);
+  text('vänd telefonen om du vill prova', width / 2, height / 2 + 104);
 }
 
 // ------------------------------------------------------------
