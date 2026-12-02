@@ -82,8 +82,9 @@ SCENES.vet = {
     push(); translate(hx, hy);
     // öron
     fill('#b98f60');
-    push(); translate(-44, -26); rotate(-0.25 + sin(t * 2) * 0.04); ellipse(0, 26, 40, 86); pop();
-    push(); translate(46, -24); rotate(0.25 - sin(t * 2) * 0.04); ellipse(0, 26, 40, 86); pop();
+    // hängöron som syns på sidorna av huvudet
+    push(); translate(-58, -34); rotate(0.28 + sin(t * 2) * 0.04); ellipse(0, 34, 40, 88); pop();
+    push(); translate(58, -34); rotate(-0.28 - sin(t * 2) * 0.04); ellipse(0, 34, 40, 88); pop();
     // huvud
     fill('#d9b382'); ellipse(0, 0, 132, 124);
     fillA('#ffffff', 90); ellipse(-10, -34, 80, 40);
@@ -164,25 +165,34 @@ SCENES.vet = {
 
   drawSponge(x, y, sc) {
     push(); translate(x, y); scale(sc); noStroke();
-    fill('#f7c948'); rect(-22, -14, 44, 28, 9);
-    fill('#e8b93f'); rect(-22, 2, 44, 12, 6);
-    fillA('#ffffff', 130); rect(-16, -10, 14, 8, 4);
-    for (let i = 0; i < 5; i++) { fillA('#c79a2a', 140); ellipse(-14 + i * 7, 8, 3, 3); }
+    // tvättsvamp: gul svamp med hål, grön skrubbsida och såpbubblor
+    fill('#7fbf8f'); rect(-22, 4, 44, 10, 5);
+    fill('#f7c948'); rect(-22, -14, 44, 22, 8);
+    fill('#e3ad2e');
+    ellipse(-13, -6, 5, 4); ellipse(-2, -2, 4, 3); ellipse(8, -8, 5, 4); ellipse(14, 0, 4, 3); ellipse(-10, 2, 3, 3);
+    fill('#ffffff'); stroke('#bfe3f2'); strokeWeight(1.4);
+    ellipse(-8, -20, 12, 12); ellipse(4, -24, 9, 9); ellipse(14, -19, 7, 7);
+    noStroke();
     pop();
   },
   drawPlaster(x, y, sc) {
     push(); translate(x, y); scale(sc); rotate(-0.2); noStroke();
     fill('#f2d7b8'); rect(-24, -10, 48, 20, 7);
-    fillA('#e0bd94', 255); rect(-8, -10, 16, 20, 4);
+    fillA('#e0bd94', 255); rect(-8, -8, 16, 16, 3);
+    fill('#d9a477'); ellipse(-16, -3, 2.6, 2.6); ellipse(-16, 3, 2.6, 2.6); ellipse(16, -3, 2.6, 2.6); ellipse(16, 3, 2.6, 2.6);
     pop();
   },
   drawBone(x, y, sc) {
     push(); translate(x, y); scale(sc); noStroke();
-    fill('#fffaf0'); stroke('#e0d2bd'); strokeWeight(1.6);
+    // ett hundben: först en mörkare kontur, sedan benet ovanpå
+    fill('#c9b28e');
+    rect(-20, -8, 40, 16, 7);
+    ellipse(-20, -8, 18, 18); ellipse(-20, 8, 18, 18);
+    ellipse(20, -8, 18, 18); ellipse(20, 8, 18, 18);
+    fill('#fff6e6');
     rect(-18, -6, 36, 12, 6);
-    ellipse(-19, -7, 14, 14); ellipse(-19, 7, 14, 14);
-    ellipse(19, -7, 14, 14); ellipse(19, 7, 14, 14);
-    noStroke();
+    ellipse(-20, -8, 14, 14); ellipse(-20, 8, 14, 14);
+    ellipse(20, -8, 14, 14); ellipse(20, 8, 14, 14);
     pop();
   },
 

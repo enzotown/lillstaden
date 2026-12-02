@@ -78,8 +78,10 @@ SCENES.park = {
     fill('#e8cf9a'); ellipse(sb.x + 34, sb.y + sb.h - 26, 52, 26);
     fill('#e8cf9a'); ellipse(sb.x + sb.w - 30, sb.y + sb.h - 30, 44, 22);
     // leksaksgrep
-    fill('#f2a0b4'); rect(sb.x + sb.w - 62, sb.y + 24, 7, 30, 3);
-    fill('#f2a0b4'); rect(sb.x + sb.w - 68, sb.y + 52, 19, 7, 3);
+    // leksaksgrep: skaft, tvärslå och tre pinnar
+    fill('#f2a0b4'); rect(sb.x + sb.w - 62, sb.y + 20, 7, 32, 3);
+    fill('#f2a0b4'); rect(sb.x + sb.w - 70, sb.y + 50, 23, 6, 3);
+    rect(sb.x + sb.w - 70, sb.y + 52, 4, 12, 2); rect(sb.x + sb.w - 60.5, sb.y + 52, 4, 12, 2); rect(sb.x + sb.w - 51, sb.y + 52, 4, 12, 2);
 
     // sandslott
     if (this.sand > 0) {
@@ -169,21 +171,28 @@ SCENES.park = {
 
   drawBucketAt(x, y) {
     fillA('#000000', 16); ellipse(x, y + 30, 56, 14);
-    fill('#e0715f'); rect(x - 24, y - 10, 48, 40, 8);
-    fill('#f2a0b4'); rect(x - 24, y - 14, 48, 10, 5);
-    fill('#cfd8db'); arc(x, y - 14, 40, 26, PI, TAU);
-    fill('#f7c948'); rect(x + 34, y - 26, 8, 52, 4);
-    fill('#e8c877'); rect(x + 28, y + 22, 20, 14, 4);
+    // sandhink: bygel, kant, sand i toppen
+    noFill(); stroke('#c9584a'); strokeWeight(3.4); arc(x, y - 12, 46, 44, PI, TAU); noStroke();
+    fill('#e0715f'); beginShape(); vertex(x - 24, y - 10); vertex(x + 24, y - 10); vertex(x + 20, y + 30); vertex(x - 20, y + 30); endShape(CLOSE);
+    fill('#f2a0b4'); rect(x - 25, y - 14, 50, 10, 5);
+    fill('#e8cf9a'); arc(x, y - 13, 42, 20, PI, TAU);
+    fill('#c9584a'); ellipse(x - 23, y - 9, 6, 6); ellipse(x + 23, y - 9, 6, 6);
+    // spade: skaft med handtag och ett spetsigt blad
+    fill('#f7c948'); rect(x + 35, y - 22, 6, 40, 3);
+    fill('#f7c948'); rect(x + 30, y - 28, 16, 7, 3);
+    fill('#f2b632'); beginShape(); vertex(x + 28, y + 14); vertex(x + 48, y + 14); vertex(x + 46, y + 30); vertex(x + 38, y + 38); vertex(x + 30, y + 30); endShape(CLOSE);
   },
 
   drawDuck(x, y, inPond, t) {
     const bob = inPond ? sin(t * 3 + x) * 1.6 : 0;
     push(); translate(x, y + bob);
     if (!inPond) { fillA('#000000', 14); ellipse(0, 20, 40, 10); }
-    fill('#f7e9c8'); ellipse(0, 4, 46, 26);
-    fill('#f2d79a'); ellipse(-16, 0, 20, 14);
-    fill('#f7e9c8'); ellipse(12, -14, 24, 22);
-    fill('#f7c948'); triangle(22, -14, 34, -10, 22, -6);
+    // gul anka: spetsig stjärt, vinge, orange näbb
+    fill('#f7d65a'); triangle(-28, -8, -14, -2, -18, 10);
+    fill('#f7d65a'); ellipse(0, 4, 46, 26);
+    fill('#ebbd3c'); ellipse(-4, 4, 22, 12);
+    fill('#f7d65a'); ellipse(12, -14, 24, 22);
+    fill('#ef8a4c'); triangle(22, -14, 35, -10, 22, -6);
     fill('#4a3f39'); ellipse(16, -18, 4, 5);
     fillA('#f2a0b4', 170); ellipse(11, -11, 8, 4);
     pop();

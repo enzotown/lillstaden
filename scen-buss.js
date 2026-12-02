@@ -169,8 +169,10 @@ SCENES.bus = {
     fill('#4a3f39'); ellipse(dxw - 10, dyw - 2, 5, 6); ellipse(dxw + 10, dyw - 2, 5, 6);
     fill('#5b8fa8'); arc(dxw, dyw - 13, 48, 26, PI, TAU); rect(dxw - 24, dyw - 15, 48, 5, 2);
     fill('#e0707a'); arc(dxw, dyw + 9, 16, 10, 0, PI);
-    fill('#cfd8db'); ellipse(dxw + 30, dyw + 8, 26, 26);
-    fill('#8f9ba0'); ellipse(dxw + 30, dyw + 8, 18, 18);
+    // ratt: en ring med ekrar
+    noFill(); stroke('#4a3f39'); strokeWeight(4.5); ellipse(dxw + 30, dyw + 8, 26, 26);
+    strokeWeight(3); line(dxw + 17, dyw + 8, dxw + 43, dyw + 8); line(dxw + 30, dyw + 8, dxw + 30, dyw + 21);
+    noStroke(); fill('#8f9ba0'); ellipse(dxw + 30, dyw + 8, 8, 8);
 
     // destinationsskylt
     fill('#4a3f39'); rect(bx + 122, 412, 214, 24, 7);

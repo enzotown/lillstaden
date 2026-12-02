@@ -41,8 +41,21 @@ SCENES.school = {
       const dx = 180 + i * 96;
       push(); translate(dx, 100); rotate(-0.06 + i * 0.05);
       fill('#ffffff'); rect(-30, -26, 60, 52, 4);
-      fill(['#f7c948', '#8fd8c6', '#f2a0b4'][i]); rect(-24, -20, 48, 26, 3);
-      fill(['#ef8064', '#7fa8c9', '#b79ce0'][i]); ellipse(-8 + i * 4, 12, 16, 12);
+      // barnens teckningar: en sol, ett hus och en blomma
+      if (i === 0) {
+        fill('#f7c948'); ellipse(0, -2, 22, 22);
+        stroke('#f7c948'); strokeWeight(3);
+        for (let k = 0; k < 8; k++) line(cos(k * PI / 4) * 14, -2 + sin(k * PI / 4) * 14, cos(k * PI / 4) * 19, -2 + sin(k * PI / 4) * 19);
+        noStroke();
+      } else if (i === 1) {
+        fill('#7fa8c9'); rect(-14, -2, 28, 20, 2);
+        fill('#ef8064'); triangle(-19, -2, 19, -2, 0, -19);
+        fill('#f7c948'); rect(-4, 6, 8, 12, 1);
+      } else {
+        fill('#8fbf8f'); rect(-1.5, -2, 3, 22, 1.5);
+        fill('#f2a0b4'); for (let k = 0; k < 5; k++) ellipse(cos(k * TAU / 5) * 8, -6 + sin(k * TAU / 5) * 8, 11, 11);
+        fill('#f7c948'); ellipse(0, -6, 9, 9);
+      }
       pop();
     }
 
@@ -81,13 +94,21 @@ SCENES.school = {
       const sel = this.chalk === chalkCols[i];
       fill(sel ? '#ffffff' : '#f0e8d8');
       ellipse(cx, cy, 40, 40);
-      fill(chalkCols[i]);
-      push(); translate(cx, cy); rotate(-0.4); rect(-5, -14, 10, 28, 4); pop();
+      // kritan: en tjock pinne med kant, så att även den vita syns
+      push(); translate(cx, cy); rotate(-0.4);
+      stroke('#b9a993'); strokeWeight(1.6);
+      fill(chalkCols[i]); rect(-6, -15, 12, 30, 5);
+      noStroke(); fillA('#ffffff', 140); rect(-3, -12, 3, 20, 1.5);
+      pop();
       if (sel) { noFill(); stroke('#4a3f39'); strokeWeight(2.4); ellipse(cx, cy, 46, 46); noStroke(); }
     }
     // sudd
     fill('#e8ded1'); ellipse(330, 466, 44, 40);
-    fill('#b79ce0'); rect(314, 456, 34, 14, 4);
+    // tavelsudd: träklack ovanpå en mjuk filtbit
+    fill('#c99a6a'); rect(316, 452, 30, 10, 4);
+    fillA('#ffffff', 90); rect(319, 453, 22, 3, 1.5);
+    fill('#b79ce0'); rect(313, 461, 36, 10, 3);
+    fillA('#ffffff', 170); rect(313, 469, 36, 3, 1.5);
     fillA('#4a3f39', 200); textAlign(CENTER, CENTER); textSize(9);
     text('SUDD', 330, 484);
 

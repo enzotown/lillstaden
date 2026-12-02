@@ -4,22 +4,22 @@
 // ============================================================
 
 const SAKER = {
-  dentist:      { n: 'Tandborsten',  k: 'tooth' },
+  dentist:      { n: 'Tandborsten',  k: 'toothbrush' },
   hairdresser:  { n: 'Saxen',        k: 'scissors' },
-  doctor:       { n: 'Plåstret',     k: 'heart' },
+  doctor:       { n: 'Plåstret',     k: 'plaster' },
   school:       { n: 'Pennan',       k: 'pencil' },
   fritids:      { n: 'Klossen',      k: 'block' },
   vet:          { n: 'Tassavtrycket', k: 'paw' },
-  bakery:       { n: 'Bullen',       k: 'bread' },
-  bus:          { n: 'Bussbiljetten', k: 'bus' },
+  bakery:       { n: 'Bullen',       k: 'bun' },
+  bus:          { n: 'Bussbiljetten', k: 'ticket' },
   library:      { n: 'Boken',        k: 'book' },
   pizzeria:     { n: 'Pizzan',       k: 'pizza' },
-  park:         { n: 'Ankan',        k: 'tree' },
-  fire:         { n: 'Brandhjälmen', k: 'flame' },
-  farm:         { n: 'Mjölkhinken',  k: 'cow' },
+  park:         { n: 'Ankan',        k: 'duck' },
+  fire:         { n: 'Brandhjälmen', k: 'helmet' },
+  farm:         { n: 'Mjölkhinken',  k: 'milkpail' },
   pier:         { n: 'Fisken',       k: 'fish' },
   saga:         { n: 'Sagostjärnan', k: 'star' },
-  rakna:        { n: 'Sifferkortet', k: 'count' },
+  rakna:        { n: 'Sifferkortet', k: 'numcard' },
 };
 const SAK_ORDNING = ['dentist', 'hairdresser', 'doctor', 'school', 'fritids', 'vet',
   'bakery', 'bus', 'library', 'pizzeria', 'park', 'fire', 'farm', 'pier', 'saga', 'rakna'];

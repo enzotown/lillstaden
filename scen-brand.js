@@ -49,6 +49,13 @@ SCENES.fire = {
     // slangrulle på väggen
     fill('#8d8f96'); rect(392, 176, 76, 70, 10);
     fill('#e2604a'); ellipse(430, 210, 58, 58);
+    // slangen ligger i varv runt rullen och slutar i ett munstycke
+    noFill(); stroke('#b8452f'); strokeWeight(2.4);
+    ellipse(430, 210, 46, 46); ellipse(430, 210, 36, 36);
+    stroke('#e2604a'); strokeWeight(8);
+    bezier(456, 222, 470, 236, 470, 262, 456, 270);
+    noStroke();
+    fill('#8d8f96'); rect(448, 266, 14, 16, 4);
     fill('#c9ced4'); ellipse(430, 210, 26, 26);
 
     // golvlinje
@@ -128,8 +135,9 @@ SCENES.fire = {
     fill('#e2604a'); rect(54, 34, 344, 96, 12);
     fillA('#ffffff', 80); rect(60, 38, 332, 14, 7);
     fill('#c94b3a'); rect(54, 104, 344, 26, 10);
-    // hytt
-    fill('#e2604a'); rect(0, -14, 168, 78, 16);
+    // hytt (hela vägen ner till hjulen)
+    fill('#e2604a'); rect(0, -14, 168, 144, 16);
+    fill('#c94b3a'); rect(0, 104, 168, 26, 10);
     fillA('#ffffff', 90); rect(6, -10, 156, 12, 6);
     fill('#cfe9f2'); rect(16, 0, 58, 44, 9);
     fill('#cfe9f2'); rect(86, 0, 58, 44, 9);
@@ -285,6 +293,11 @@ SCENES.fire = {
   drawNozzle(x, y, sc) {
     push(); translate(x, y); scale(sc); noStroke();
     fillA('#000000', 18); ellipse(0, 18, 56, 12);
+    // slangen: en röd slang som slingrar sig från handtaget
+    noFill(); stroke('#c94b3a'); strokeWeight(9);
+    bezier(0, 26, 4, 40, 30, 38, 30, 22);
+    bezier(30, 22, 30, 8, 40, 0, 44, 6);
+    noStroke();
     // handtag
     fill('#e2604a'); rect(-12, -4, 24, 34, 8);
     fillA('#ffffff', 90); rect(-8, 0, 7, 22, 3);

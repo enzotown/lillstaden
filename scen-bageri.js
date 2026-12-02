@@ -62,9 +62,18 @@ SCENES.bakery = {
       fill('#c9873f'); ellipse(bx, 276, 8, 8);
     }
     // pretzel på vägg
+    // kringla: hjärtformad ögla med korsade armar
     push(); translate(516, 236); noFill(); stroke('#b97a3e'); strokeWeight(7);
-    arc(0, 0, 42, 40, PI * 0.15, PI * 1.85);
-    arc(0, 0, 42, 40, -PI * 0.85, PI * 0.85);
+    beginShape();
+    curveVertex(-6, 16); curveVertex(-6, 16); curveVertex(-18, 2); curveVertex(-16, -14); curveVertex(-4, -14);
+    curveVertex(6, 6); curveVertex(12, 16); curveVertex(12, 16);
+    endShape();
+    beginShape();
+    curveVertex(6, 16); curveVertex(6, 16); curveVertex(18, 2); curveVertex(16, -14); curveVertex(4, -14);
+    curveVertex(-6, 6); curveVertex(-12, 16); curveVertex(-12, 16);
+    endShape();
+    stroke('#fff3d8'); strokeWeight(2.4);
+    point(-14, -6); point(14, -6); point(0, -12); point(-10, 8); point(10, 8);
     noStroke(); pop();
 
     // ugn
@@ -165,6 +174,22 @@ SCENES.bakery = {
     fill('#f1e6d8'); ellipse(x, y + 2, 74, 36);
     fill(b.col); ellipse(x, y + 2, 56, 24);
     fillA('#ffffff', 70); ellipse(x - 8, y - 3, 20, 8);
+    // det som ligger i skålen syns: chokladbitar, färgglatt strössel, kanelstänger
+    if (b.id === 'choklad') {
+      fill('#4a2c1c'); rect(x - 16, y - 6, 11, 9, 2); rect(x + 2, y - 3, 11, 9, 2);
+      fill('#8a5a3f'); rect(x - 14, y - 5, 4, 3, 1); rect(x + 4, y - 2, 4, 3, 1);
+    } else if (b.id === 'strössel') {
+      for (let i = 0; i < 10; i++) {
+        fill(['#ffffff', '#8fd8c6', '#f7c948', '#a9c7f5', '#ef8064'][i % 5]);
+        push(); translate(x - 20 + (i * 9) % 40, y - 4 + (i * 7) % 12); rotate(i * 1.3);
+        rect(-4, -1.5, 8, 3, 1.5); pop();
+      }
+    } else if (b.id === 'kanel') {
+      push(); translate(x + 2, y - 4); rotate(-0.25);
+      fill('#8b4f24'); rect(-18, -4, 34, 7, 3.5); rect(-14, 3, 34, 7, 3.5);
+      fill('#b3703a'); ellipse(-18, -0.5, 6, 7); ellipse(-14, 6.5, 6, 7);
+      pop();
+    }
     if (this.top === b.id) {
       fill('#63bda8'); ellipse(x + 24, y - 20, 18, 18);
       fill('#ffffff'); textAlign(CENTER, CENTER); textSize(11); text('✓', x + 24, y - 20);

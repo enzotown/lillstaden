@@ -44,8 +44,12 @@ SCENES.pizzeria = {
       fill('#e0715f'); ellipse(180 + i * 46, 200, 26, 24);
       fill('#8fbf8f'); rect(174 + i * 46, 186, 10, 6, 3);
     }
-    fill('#c9a35f'); rect(620, 190, 26, 62, 6); rect(654, 200, 22, 52, 6);
-    fill('#f7e6bd'); rect(624, 198, 18, 8, 3); rect(658, 208, 14, 8, 3);
+    // två oljeflaskor: smal hals och kork
+    fill('#c9a35f'); rect(620, 206, 26, 46, 7); rect(654, 214, 22, 38, 6);
+    rect(628, 188, 10, 20, 3); rect(660, 198, 10, 18, 3);
+    fill('#8b5a34'); rect(627, 182, 12, 8, 3); rect(659, 192, 12, 8, 3);
+    fill('#f7e6bd'); rect(624, 222, 18, 12, 3); rect(658, 228, 14, 10, 3);
+    fill('#8fbf8f'); ellipse(633, 228, 6, 4); ellipse(665, 233, 5, 4);
     fill('#d8b58d'); rect(600, 254, 100, 8, 4);
 
     // stenugn
@@ -132,11 +136,14 @@ SCENES.pizzeria = {
 
   drawLadleAt(x, y) {
     fillA('#000000', 16); ellipse(x, y + 26, 52, 12);
-    push(); translate(x, y - 2); rotate(-0.35);
-    fill('#b7c2c6'); rect(-4, -6, 8, 44, 4);
-    fill('#8f9ba0'); ellipse(0, -14, 44, 34);
-    fillA('#cf5f45', 240); ellipse(0, -14, 36, 26);
-    fillA('#b64d36', 160); ellipse(-3, -16, 20, 12);
+    // soppslev med tomatsås: djup skål nertill, långt skaft uppåt med en krok
+    push(); translate(x, y - 2); rotate(0.3);
+    fill('#b7c2c6'); rect(-3.5, -42, 7, 40, 3.5);
+    noFill(); stroke('#b7c2c6'); strokeWeight(6); arc(-6, -42, 12, 12, PI, TAU); noStroke();
+    fill('#8f9ba0'); arc(0, 4, 46, 38, 0, PI);
+    fill('#a9b4b9'); ellipse(0, 4, 46, 12);
+    fillA('#cf5f45', 245); ellipse(0, 4, 40, 9);
+    fillA('#b64d36', 160); ellipse(-6, 4, 14, 4);
     pop();
   },
 

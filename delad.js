@@ -44,11 +44,13 @@ function drawPlant(x, y, s) {
   fill('#d98f6a'); beginShape();
   vertex(-26, -46); vertex(26, -46); vertex(20, 0); vertex(-20, 0); endShape(CLOSE);
   fill('#e8a887'); rect(-28, -50, 56, 12, 5);
+  // bladen växer uppåt ur krukan (förut pekade de åt sidan)
   for (let i = 0; i < 5; i++) {
-    push(); rotate(-PI / 2 + (i - 2) * 0.34);
+    push(); translate(0, -46); rotate((i - 2) * 0.42);
     fill(i % 2 ? '#7fc4a0' : '#93d3b0');
-    ellipse(0, -74, 26, 62); pop();
+    ellipse(0, -30, 24, 58); pop();
   }
+  fill('#e8a887'); rect(-28, -50, 56, 12, 5);
   pop();
 }
 
@@ -162,11 +164,12 @@ function drawHair(r, style, col, len, col2) {
     fill(col); ellipse(-r * 0.86, -r * 0.1, r * 0.3, r * 0.62);
     ellipse(r * 0.86, -r * 0.1, r * 0.3, r * 0.62);
   } else if (style === 'long') {
+    // håret sitter ovanför ögonen och hänger ner på sidorna
     fill(col);
-    ellipse(0, -r * 0.58, r * 2.0, r * 1.26);
-    rect(-r * 1.0, -r * 0.6, r * 0.42, r * (0.9 + len * 0.5), r * 0.2);
-    rect(r * 0.58, -r * 0.6, r * 0.42, r * (0.9 + len * 0.5), r * 0.2);
-    fill(col2 || dark); ellipse(0, -r * 0.42, r * 1.5, r * 0.6);
+    ellipse(0, -r * 0.84, r * 2.04, r * 0.9);
+    rect(-r * 1.04, -r * 0.8, r * 0.44, r * (1.1 + len * 0.5), r * 0.2);
+    rect(r * 0.6, -r * 0.8, r * 0.44, r * (1.1 + len * 0.5), r * 0.2);
+    fill(col2 || dark); ellipse(0, -r * 0.66, r * 1.3, r * 0.26);
   } else if (style === 'curly') {
     fill(col);
     for (let i = 0; i < 9; i++) {
@@ -187,8 +190,10 @@ function drawHair(r, style, col, len, col2) {
     fill('#ef8064'); arc(0, -r * 0.72, r * 1.9, r * 1.05, PI, TAU);
     fill('#d96b50'); rect(-r * 0.98, -r * 0.74, r * 1.96, r * 0.14, r * 0.06);
   } else {
-    fill(col); ellipse(0, -r * 0.56, r * 1.94, r * 1.2);
-    fill(dark); ellipse(0, -r * 0.2, r * 0.34, r * 0.18);
+    // kort hår: en kalott ovanför pannan, ögonen syns
+    fill(col); ellipse(0, -r * 0.84, r * 2.0, r * 0.84);
+    ellipse(-r * 0.86, -r * 0.5, r * 0.34, r * 0.5); ellipse(r * 0.86, -r * 0.5, r * 0.34, r * 0.5);
+    fill(dark); ellipse(-r * 0.3, -r * 0.6, r * 0.5, r * 0.16);
   }
   pop();
 }
@@ -239,15 +244,18 @@ function drawIcon(kind, x, y, col, sc) {
     noStroke(); fill(c); ellipse(-6, -10, 4, 4); ellipse(6, -10, 4, 4);
     fillA(c, 120); arc(0, -2, 16, 12, 0, PI);
   } else if (kind === 'scissors') {
-    push(); rotate(-0.28);
-    noStroke();
-    fill('#c9d4d8');
-    beginShape(); vertex(-2, -6); vertex(-11, -20); vertex(-4, -22); vertex(3, -6); endShape(CLOSE);
-    beginShape(); vertex(2, -6); vertex(11, -20); vertex(4, -22); vertex(-3, -6); endShape(CLOSE);
-    fill('#eef4f6'); rect(-1.6, -22, 3.2, 18, 1.5);
-    fill('#f2a0b4'); ellipse(-8, 12, 15, 15); ellipse(8, 12, 15, 15);
-    fill('#ffffff'); ellipse(-8, 12, 7, 7); ellipse(8, 12, 7, 7);
-    fill('#5f8e9c'); ellipse(0, 0, 5, 5);
+    // två blanka blad i ett öppet X och två runda handtag
+    push(); rotate(-0.2);
+    fill('#9aa6ac');
+    push(); rotate(-0.38); rect(-3.5, -30, 7, 30, 3); triangle(-3.5, -29, 3.5, -29, 0, -35); pop();
+    push(); rotate(0.38); rect(-3.5, -30, 7, 30, 3); triangle(-3.5, -29, 3.5, -29, 0, -35); pop();
+    fill('#dfe6e9');
+    push(); rotate(-0.38); rect(-1.5, -28, 3, 24, 1.5); pop();
+    push(); rotate(0.38); rect(-1.5, -28, 3, 24, 1.5); pop();
+    noFill(); stroke('#ef8064'); strokeWeight(5);
+    line(-2, 2, -7, 9); line(2, 2, 7, 9);
+    ellipse(-10, 15, 14, 14); ellipse(10, 15, 14, 14);
+    noStroke(); fill('#5f6b73'); ellipse(0, 0, 6, 6);
     pop();
   } else if (kind === 'heart') {
     fill(c); heartShape(0, 1, 17);
@@ -265,7 +273,9 @@ function drawIcon(kind, x, y, col, sc) {
     ellipse(-11, -8, 8, 10); ellipse(-4, -13, 8, 10);
     ellipse(4, -13, 8, 10); ellipse(11, -8, 8, 10);
   } else if (kind === 'star') {
-    fill(c); starShape(0, 0, 20, 9);
+    fill(c); starShape(0, 1, 22, 10.5);
+    fill('#f7c948'); starShape(0, 0, 19, 8.5);
+    fillA('#ffffff', 150); ellipse(-4, -5, 6, 4);
   } else if (kind === 'bread') {
     fill('#e8b168'); ellipse(0, 2, 40, 28);
     fill('#c9873f'); ellipse(0, 8, 40, 14);
@@ -335,10 +345,102 @@ function drawIcon(kind, x, y, col, sc) {
     fill('#8fd8c6'); ellipse(-12, 3, 12, 12); ellipse(2, 3, 12, 12); ellipse(9, 3, 12, 12);
     fill('#f7c948'); ellipse(-6, 25, 12, 12); ellipse(6, 25, 12, 12);
   } else if (kind === 'book') {
-    fill('#8fd8c6'); rect(-20, -16, 38, 32, 4);
-    fill('#ffffff'); rect(-14, -12, 30, 24, 3);
-    fill('#f7c948'); rect(-19, -16, 5, 32, 2);
-    fillA('#a9c7f5', 180); rect(-9, -7, 18, 3, 1.5); rect(-9, 0, 18, 3, 1.5); rect(-9, 7, 12, 3, 1.5);
+    // en uppslagen bok: pärm bakom, två sidor med rader och ett veck i mitten
+    fill('#63bda8'); rect(-25, -14, 50, 32, 5);
+    fill('#ffffff');
+    beginShape(); vertex(-22, -18); vertex(-1, -14); vertex(-1, 14); vertex(-22, 10); endShape(CLOSE);
+    beginShape(); vertex(22, -18); vertex(1, -14); vertex(1, 14); vertex(22, 10); endShape(CLOSE);
+    fill('#d9cfc2'); rect(-1.2, -14, 2.4, 28, 1);
+    fill('#a9c7f5');
+    for (let i = 0; i < 3; i++) {
+      rect(-18, -10 + i * 7, 13, 2.6, 1.3);
+      rect(5, -10 + i * 7, 13, 2.6, 1.3);
+    }
+  } else if (kind === 'toothbrush') {
+    // tandborste: långt skaft, borsthuvud med en rad vita borst och lite tandkräm
+    push(); rotate(0.62);
+    fill('#ef8064'); rect(-4.5, -8, 9, 38, 4.5);
+    fill('#d96b50'); rect(-4.5, 12, 9, 6, 3);
+    fill('#ef8064'); rect(-5, -30, 10, 24, 4);
+    fill('#ffffff'); rect(5, -30, 9, 18, 2);
+    stroke('#cfe0e8'); strokeWeight(1.4);
+    for (let i = 0; i < 4; i++) line(5, -27 + i * 4.5, 14, -27 + i * 4.5);
+    noStroke();
+    fill('#a9c7f5'); ellipse(16, -21, 7, 16);
+    fill('#ffffff'); ellipse(17, -22, 4, 10);
+    pop();
+  } else if (kind === 'plaster') {
+    // plåster: hudfärgad remsa, mittdyna och små hål
+    push(); rotate(-0.5);
+    fill('#f2cfa8'); rect(-26, -10, 52, 20, 10);
+    fill('#e3b285'); rect(-9, -8, 18, 16, 3);
+    fill('#d9a477');
+    ellipse(-18, -4, 2.6, 2.6); ellipse(-18, 4, 2.6, 2.6); ellipse(-13, 0, 2.6, 2.6);
+    ellipse(18, -4, 2.6, 2.6); ellipse(18, 4, 2.6, 2.6); ellipse(13, 0, 2.6, 2.6);
+    pop();
+  } else if (kind === 'bun') {
+    // kanelbulle ovanifrån: rund, en snurr och pärlsocker
+    fill('#c9873f'); ellipse(0, 3, 44, 38);
+    fill('#e8b168'); ellipse(0, 1, 40, 34);
+    noFill(); stroke('#a5642f'); strokeWeight(3.4);
+    beginShape();
+    for (let a = 0; a < TAU * 2; a += 0.3) {
+      const rr = 1.5 + a * 1.35;
+      vertex(cos(a) * rr, 1 + sin(a) * rr * 0.86);
+    }
+    endShape();
+    noStroke(); fill('#ffffff');
+    ellipse(-10, -8, 4, 4); ellipse(9, -9, 4, 4); ellipse(13, 6, 4, 4); ellipse(-12, 8, 4, 4); ellipse(2, 12, 4, 4);
+  } else if (kind === 'ticket') {
+    // bussbiljett: gul lapp med en liten buss och en prickad rivkant
+    push(); rotate(-0.14);
+    fill('#f7c948'); rect(-26, -16, 52, 32, 5);
+    fill('#fff3c4'); rect(-26, -16, 52, 7, 4);
+    fill('#ef8064'); rect(-20, -6, 24, 14, 4);
+    fill('#ffffff'); rect(-17, -4, 6, 5, 1.5); rect(-9, -4, 6, 5, 1.5);
+    fill('#4a3f39'); ellipse(-14, 9, 6, 6); ellipse(-1, 9, 6, 6);
+    fill('#ffffff'); for (let i = 0; i < 5; i++) ellipse(11, -11 + i * 5.5, 3, 3);
+    fill('#c9a13a'); rect(15, -6, 7, 3, 1.5); rect(15, 0, 7, 3, 1.5);
+    pop();
+  } else if (kind === 'duck') {
+    // gul badanka: kropp, spetsig stjärt, huvud, orange näbb
+    fill('#f7c948');
+    triangle(-22, 2, -14, -10, -10, 6);
+    ellipse(0, 8, 42, 26);
+    ellipse(9, -10, 24, 22);
+    fill('#e8b93f'); ellipse(-3, 9, 20, 11);
+    fill('#ef8064'); ellipse(23, -7, 14, 7);
+    fill('#3a332e'); ellipse(12, -13, 4.5, 5);
+    fillA('#ffffff', 220); ellipse(11, -14, 1.6, 1.6);
+  } else if (kind === 'helmet') {
+    // brandhjälm: gul kupol, bred skärm, rött märke
+    fill('#e8b93f'); arc(0, 6, 50, 46, PI, TAU);
+    fill('#f7c948'); arc(0, 4, 50, 44, PI, TAU);
+    fill('#e8b93f'); rect(-2.5, -18, 5, 22, 2);
+    fill('#f7c948'); rect(-31, 3, 62, 8, 4);
+    fill('#e8b93f'); rect(-31, 8, 62, 4, 2);
+    fill('#e2604a'); rect(-8, -11, 16, 13, 3);
+    fill('#ffffff'); rect(-1.5, -8, 3, 7, 1);
+  } else if (kind === 'milkpail') {
+    // mjölkhink: grå hink, bygel, vit mjölk och en droppe
+    noFill(); stroke('#8d8f96'); strokeWeight(3);
+    arc(0, -8, 38, 40, PI, TAU);
+    noStroke();
+    fill('#b9c4c9');
+    beginShape(); vertex(-19, -8); vertex(19, -8); vertex(15, 22); vertex(-15, 22); endShape(CLOSE);
+    fill('#9aa6ac'); rect(-17, 4, 34, 4, 2);
+    fill('#dfe6e9'); ellipse(0, -8, 38, 10);
+    fill('#ffffff'); ellipse(0, -8, 32, 7);
+    fillA('#ffffff', 140); rect(-13, -4, 5, 22, 2);
+    fill('#ffffff'); ellipse(19, 14, 6, 8);
+  } else if (kind === 'numcard') {
+    // sifferkort: ett kort med en stor trea och tre prickar
+    fill('#8fd8c6'); rect(-19, -25, 38, 50, 7);
+    fill('#ffffff'); rect(-15, -21, 30, 42, 5);
+    fill(c); textAlign(CENTER, CENTER); textSize(25); textStyle(BOLD);
+    text('3', 0, -5);
+    textStyle(NORMAL);
+    fill('#ef8064'); ellipse(-8, 13, 6, 6); ellipse(0, 13, 6, 6); ellipse(8, 13, 6, 6);
   }
   pop();
 }

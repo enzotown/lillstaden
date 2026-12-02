@@ -219,18 +219,26 @@ SCENES.farm = {
     fillA('#ffffff', 60); ellipse(486, 358, 130, 54);
     // svans
     push(); translate(596, 372); rotate(0.3 + sin(t * 1.8) * 0.1);
-    fill('#8a5a3b'); ellipse(8, 18, 26, 78); pop();
+    // hästsvans: tre långa hårtestar
+    fill('#7d4f34'); ellipse(2, 34, 16, 84); ellipse(12, 32, 16, 80); ellipse(-6, 30, 14, 70);
+    fill('#8a5a3b'); ellipse(6, 8, 22, 24); pop();
     // hals och huvud
     fill('#c08552');
     push(); translate(392, 350); rotate(-0.45); ellipse(0, 0, 62, 120); pop();
     fill('#c08552'); ellipse(372, 300, 88, 68);
-    // man
-    fill('#7d4f34'); ellipse(404, 330, 34, 90); ellipse(392, 292, 30, 40);
+    // man: en rad hårtestar längs halsen och en lugg mellan öronen
+    fill('#7d4f34');
+    for (let i = 0; i < 5; i++) {
+      push(); translate(438 - i * 8, 400 - i * 22); rotate(0.5);
+      ellipse(0, 0, 18, 36); pop();
+    }
+    push(); translate(396, 268); rotate(-0.5); ellipse(0, 0, 14, 26); pop();
     // nos
     fill('#d8a97a'); ellipse(342, 314, 58, 40);
     fillA('#8a5a3b', 180); ellipse(330, 312, 8, 6);
     // öron + öga
     fill('#b07a4a'); triangle(392, 268, 404, 250, 412, 272);
+    fill('#b07a4a'); triangle(376, 270, 382, 250, 394, 268);
     fill('#ffffff'); ellipse(384, 296, 20, 20);
     fill('#3a332e'); ellipse(384, 296, 10, 12);
     fillA('#ffffff', 230); ellipse(381, 292, 4, 4);

@@ -200,9 +200,14 @@ SCENES.doctor = {
   },
   drawHammer(x, y, sc) {
     push(); translate(x, y); scale(sc); noStroke();
-    fill('#c9a06a'); rect(-4, -24, 8, 46, 4);
-    fill('#898f96'); ellipse(2, -26, 26, 14);
-    fill('#f2c19c'); ellipse(-2, -26, 10, 10);
+    // reflexhammare: snett skaft och ett rött gummihuvud på tvären, som en liten hammare
+    rotate(-0.45);
+    fill('#b9c4c9'); rect(-3.5, -24, 7, 50, 3.5);
+    fill('#8d8f96'); rect(-5, 16, 10, 12, 4);
+    fill('#e2604a');
+    beginShape(); vertex(-24, -30); vertex(14, -38); vertex(14, -18); vertex(-24, -26); endShape(CLOSE);
+    rect(10, -40, 12, 24, 5);
+    fillA('#ffffff', 110); rect(-12, -32, 20, 3, 1.5);
     pop();
   },
 

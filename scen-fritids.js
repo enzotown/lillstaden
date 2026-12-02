@@ -16,6 +16,14 @@ SCENES.fritids = {
   },
   mascot() { return { x: 690, y: 528, s: 0.58, hat: 'cap' }; },
 
+  // en badboll: sex färgade tårtbitar runt en vit mittknapp
+  drawBall(d) {
+    const cols = ['#ef8064', '#ffffff', '#7fa8c9', '#ffffff', '#f7c948', '#ffffff'];
+    for (let k = 0; k < 6; k++) { fill(cols[k]); arc(0, 0, d, d, k * TAU / 6, (k + 1) * TAU / 6, PIE); }
+    fill('#ffffff'); ellipse(0, 0, d * 0.22, d * 0.22);
+    noFill(); strokeA('#4a3f39', 40); strokeWeight(1.5); ellipse(0, 0, d, d); noStroke();
+  },
+
   blockPos(i) {
     return { x: this.towerX, y: this.baseY - i * 48 - 24 };
   },
@@ -54,16 +62,15 @@ SCENES.fritids = {
       push(); translate(168 + i * 44, 566); rotate(-0.12 + i * 0.09);
       fill(this.bin[i].col); rect(-19, -14, 38, 28, 6);
       fillA('#ffffff', 110); rect(-19, -14, 38, 8, 4);
+      fillA('#ffffff', 90); ellipse(-8, 2, 8, 8); ellipse(8, 2, 8, 8);
       pop();
     }
 
     // boll
     push(); translate(this.ball.x, this.ball.y); rotate(this.spin);
     fillA('#000000', 24); ellipse(2, 28, 48, 12);
-    fill('#7fa8c9'); ellipse(0, 0, 58, 58);
-    fill('#ffffff'); arc(0, 0, 58, 58, -PI / 2, 0.4);
-    fill('#ef8064'); ellipse(-10, 8, 14, 14);
-    fillA('#ffffff', 170); ellipse(-14, -14, 12, 9);
+    this.drawBall(58);
+    fillA('#ffffff', 150); ellipse(-14, -14, 12, 9);
     pop();
     this.spin += 0.01;
 
@@ -92,9 +99,7 @@ SCENES.fritids = {
     // boll dragen
     if (this.ballDrag) {
       push(); translate(this.ballDrag.x, this.ballDrag.y);
-      fill('#7fa8c9'); ellipse(0, 0, 62, 62);
-      fill('#ffffff'); arc(0, 0, 62, 62, -PI / 2, 0.4);
-      fill('#ef8064'); ellipse(-10, 8, 14, 14);
+      this.drawBall(62);
       pop();
     }
 

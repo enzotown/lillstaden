@@ -31,6 +31,17 @@ SCENES.library = {
   },
   mascot() { return { x: 934, y: 528, s: 0.58, hat: 'cap', outfit: 'librarian' }; },
 
+  // en stående bok: pärm, rygg, vita sidor i kanten och en titelruta med en stjärna
+  drawBookAt(x, y, col) {
+    fill('#fffaf0'); rect(x - 20, y - 56, 44, 52, 4);
+    fill('#e6dccd'); rect(x + 16, y - 52, 3, 44, 1); rect(x + 10, y - 52, 3, 44, 1);
+    fill(col); rect(x - 26, y - 58, 42, 54, 6);
+    fill(shadeCol(col, -30)); rect(x - 26, y - 58, 10, 54, 5);
+    fill('#ffffff'); rect(x - 12, y - 48, 24, 16, 3);
+    fill(col); starShape(x, y - 40, 6, 3, 5);
+    fillA('#ffffff', 120); rect(x - 12, y - 24, 22, 3, 1.5); rect(x - 12, y - 18, 16, 3, 1.5);
+  },
+
   draw(t) {
     drawRoom({ wall: '#f6eee2', wall2: '#e9dcc9', floor: '#d8b98f', floorY: 486 });
 
@@ -74,11 +85,7 @@ SCENES.library = {
       if (b.done) continue;
       if (this.drag && this.drag.id === b.id) continue;
       fillA('#000000', 14); rect(b.x - 22, b.y - 52, 46, 56, 6);
-      fill(b.col); rect(b.x - 26, b.y - 58, 48, 54, 6);
-      fillA('#ffffff', 85); rect(b.x - 21, b.y - 52, 38, 34, 4);
-      fillA('#ffffff', 150); rect(b.x - 22, b.y - 58, 8, 54, 4);
-      fillA('#000000', 40); rect(b.x - 16, b.y - 20, 28, 3, 2);
-      rect(b.x - 16, b.y - 13, 22, 3, 2);
+      this.drawBookAt(b.x, b.y, b.col);
     }
 
     // boken som följer fingret
@@ -89,8 +96,7 @@ SCENES.library = {
       rect(sh.x - 5, sh.y - 5, sh.w + 10, sh.h + 10, 16); noStroke();
       push(); translate(this.drag.x, this.drag.y - 26); rotate(-0.12);
       fillA('#000000', 22); rect(-24, -26, 50, 58, 6);
-      fill(db.col); rect(-26, -32, 48, 54, 6);
-      fillA('#ffffff', 85); rect(-21, -26, 38, 34, 4);
+      this.drawBookAt(0, 26, db.col);
       pop();
     }
 
@@ -117,7 +123,8 @@ SCENES.library = {
       fillA('#ffffff', 120); rect(sp.x - 20, sp.y - 44, 7, 40, 3);
     }
 
-    // läshörna: pall och bok
+    // läshörna: en bänk med ben
+    fill('#a9683c'); rect(716, 478, 12, 46, 4); rect(952, 478, 12, 46, 4);
     fill('#c98a5a'); rect(700, 470, 280, 12, 4);
 
     // stjärngnistra när allt är klart
