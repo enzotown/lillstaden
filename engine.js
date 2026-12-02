@@ -775,6 +775,12 @@ function drawDemo(t) {
 // ------------------------------------------------------------
 //  HUD
 // ------------------------------------------------------------
+// Kottens hörn (80 × 80 skärmpixlar uppe till vänster) ska vara tomt: stjärnpillret flyttas åt
+// höger när det annars hamnar där (bara när scenen når upp till skärmens vänstra hörn)
+function hudDx() {
+  if ((84 - VIEW.oy) / VIEW.s <= 22) return 0;
+  return Math.max(0, (84 - VIEW.ox) / VIEW.s - 24);
+}
 function drawHUD(t) {
   noStroke();
   if (G.intro) { drawIntro(t); return; }
@@ -784,14 +790,15 @@ function drawHUD(t) {
     return;
   }
   // stjärnor + klistermärken
-  fillA('#000000', 14); rect(26, 24, 142, 46, 23);
-  fillA('#ffffff', 240); rect(24, 22, 142, 46, 23);
-  fill('#f7c948'); starShape(52, 45, 14, 6);
+  const dx = hudDx();
+  fillA('#000000', 14); rect(26 + dx, 24, 142, 46, 23);
+  fillA('#ffffff', 240); rect(24 + dx, 22, 142, 46, 23);
+  fill('#f7c948'); starShape(52 + dx, 45, 14, 6);
   fill(PAL.ink); textAlign(LEFT, CENTER); textSize(20);
-  text('× ' + G.stars, 76, 46);
-  fillA('#8fd8c6', 235); ellipse(148, 34, 26, 26);
+  text('× ' + G.stars, 76 + dx, 46);
+  fillA('#8fd8c6', 235); ellipse(148 + dx, 34, 26, 26);
   fill('#1f6b58'); textAlign(CENTER, CENTER); textSize(11);
-  text(stickerCount(), 148, 34);
+  text(stickerCount(), 148 + dx, 34);
 
   // dagen
   if (VISIT.started && !VISIT.finished) {
@@ -1378,7 +1385,7 @@ function pressAt(px, py, isTouch) {
   }
 
   // HUD
-  if (inRect(raw, { x: 18, y: 16, w: 160, h: 60 })) { G.album = true; G.lastAct = millis(); sfx.pop(); return; }
+  if (inRect(raw, { x: 18 + hudDx(), y: 16, w: 160, h: 60 })) { G.album = true; G.lastAct = millis(); sfx.pop(); return; }
   if (inRect(raw, { x: 682, y: 12, w: 82, h: 78 })) { takePhoto(); return; }
   if (inRect(raw, { x: 760, y: 12, w: 76, h: 78 })) {
     G.soundOn = !G.soundOn; saveSound();
