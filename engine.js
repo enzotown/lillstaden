@@ -1138,10 +1138,12 @@ function drawSceneMenu(t) {
     fillA('#ffffff', 200); ellipse(cx + cw / 2, cy + 40, 62, 62);
     drawIcon(m.icon, cx + cw / 2, cy + 42, PAL.ink, 0.84);
     fill(PAL.ink); textAlign(CENTER, CENTER);
+    // mät i den storlek som ritas, och lägg rutan från kortets vänsterkant
+    // (förut började rutan i mitten av kortet, så namnet klipptes till höger)
     let fs = 11;
-    while (fs > 8 && textWidth(m.label) > cw - 12) fs -= 0.5;
     textSize(fs);
-    text(m.label, cx + cw / 2, cy + 88, cw - 8, 22);
+    while (fs > 8 && textWidth(m.label) > cw - 12) { fs -= 0.5; textSize(fs); }
+    text(m.label, cx + 4, cy + 77, cw - 8, 22);
     const stepIdx = LADDER.findIndex(function (l) { return l.id === m.id; });
     if (VISIT.started && !VISIT.finished && stepIdx >= 0) {
       const cur = stepIdx === VISIT.step, done = stepIdx < VISIT.step;

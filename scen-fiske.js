@@ -27,8 +27,11 @@ SCENES.pier = {
   mascot() { return { x: 930, y: 528, s: 0.58, hat: 'cap' }; },
 
   draw(t) {
-    // himmel
+    // hela ytan målas varje bild: nedanför bryggan fanns ingen bakgrund, så
+    // de genomskinliga skuggorna lades på varandra bild för bild tills de blev svarta
     noStroke();
+    fill('#fdf3e7'); rect(0, 0, W, H);
+    // himmel
     fill('#e8f6fd'); rect(0, 0, W, 300);
     fill('#cfeaf7'); rect(0, 210, W, 92);
     fill('#fdf6c8'); ellipse(858, 92, 78, 78);
