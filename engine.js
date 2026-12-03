@@ -305,7 +305,7 @@ const SAY_FILES = {
 };
 const sayAudio = {};
 /* En rad i taget och ingen rad klipps av: säger appen något medan en rad spelas
-   väntar den nya tills den förra är slut (högst 2 väntar, aldrig samma två gånger i rad).
+   väntar den nya tills den förra är slut (högst 2 väntar – räkneord upp till 10 – aldrig samma två gånger i rad).
    sayStop() (ljudet av, menyn) stoppar och tömmer kön. */
 let sayNow = null, sayNowText = null, sayKo = [];
 function sayPlaying() { return !!(sayNow && !sayNow.paused && !sayNow.ended); }
@@ -336,11 +336,19 @@ function speak(text) {
   if (!SAY_FILES[text]) { speakSynth(text); return; }
   if (sayPlaying()) {
     const last = sayKo.length ? sayKo[sayKo.length - 1] : sayNowText;
-    if (last !== text) { sayKo.push(text); if (sayKo.length > 2) sayKo.shift(); }
+    if (last !== text) {
+      sayKo.push(text);
+      /* räkneord släpps aldrig (högst 10 väntar): ett barn som räknar fort ska höra varje tal.
+         Andra rader: högst 2 väntar, den äldsta släpps. */
+      while (sayKo.length > 10) sayKo.shift();
+      const andra = sayKo.filter(function (t) { return !SAY_RAKNA.test(t); });
+      while (andra.length > 2) { sayKo.splice(sayKo.indexOf(andra.shift()), 1); }
+    }
     return;
   }
   sayStart(text);
 }
+const SAY_RAKNA = /^(ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio)$/;
 function speakSynth(text) {
   /* rösten är en inspelad mp3-fil (Shipholm TTS) – saknas den är appen tyst */
   if (!text) return;
