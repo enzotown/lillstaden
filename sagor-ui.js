@@ -131,7 +131,7 @@ SCENES.saga = {
     // bakåt / meny
     if (dist(p.x, p.y, 58, 54) < 44) {
       if (this.bok !== null) { this.bok = null; this.sida = 0; sfx.whoosh(); }
-      else { G.menu = true; sfx.pop(); }
+      else { sayStop(); G.menu = true; sfx.pop(); }
       return;
     }
     if (this.bok === null) {

@@ -304,20 +304,42 @@ const SAY_FILES = {
   'Katten är räddad!': 'roster/say-katt.mp3',
 };
 const sayAudio = {};
+/* En rad i taget och ingen rad klipps av: säger appen något medan en rad spelas
+   väntar den nya tills den förra är slut (högst 2 väntar, aldrig samma två gånger i rad).
+   sayStop() (ljudet av, menyn) stoppar och tömmer kön. */
+let sayNow = null, sayNowText = null, sayKo = [];
+function sayPlaying() { return !!(sayNow && !sayNow.paused && !sayNow.ended); }
+function sayStart(text) {
+  const file = SAY_FILES[text];
+  try {
+    let a = sayAudio[file];
+    if (!a) { a = new Audio(file); a.preload = 'auto'; a.volume = 0.95; sayAudio[file] = a; a.addEventListener('ended', function () { if (sayNow === a) sayNext(); }); }
+    a.currentTime = 0;
+    sayNow = a; sayNowText = text;
+    const pr = a.play();
+    if (pr && pr.catch) pr.catch(function () { if (sayNow === a) { sayNow = null; sayNowText = null; } speakSynth(text); sayNext(); });
+  } catch (e) { sayNow = null; sayNowText = null; speakSynth(text); }
+}
+function sayNext() {
+  if (sayPlaying()) return;
+  sayNow = null; sayNowText = null;
+  const t = sayKo.shift();
+  if (t) sayStart(t);
+}
+function sayStop() {
+  sayKo = [];
+  if (sayNow) { try { sayNow.pause(); sayNow.currentTime = 0; } catch (e) {} }
+  sayNow = null; sayNowText = null;
+}
 function speak(text) {
   if (!G.soundOn || !text) return;
-  const file = SAY_FILES[text];
-  if (file) {
-    try {
-      let a = sayAudio[file];
-      if (!a) { a = new Audio(file); a.preload = 'auto'; a.volume = 0.95; sayAudio[file] = a; }
-      a.pause(); a.currentTime = 0;
-      const pr = a.play();
-      if (pr && pr.catch) pr.catch(function () { speakSynth(text); });
-      return;
-    } catch (e) {}
+  if (!SAY_FILES[text]) { speakSynth(text); return; }
+  if (sayPlaying()) {
+    const last = sayKo.length ? sayKo[sayKo.length - 1] : sayNowText;
+    if (last !== text) { sayKo.push(text); if (sayKo.length > 2) sayKo.shift(); }
+    return;
   }
-  speakSynth(text);
+  sayStart(text);
 }
 function speakSynth(text) {
   /* rösten är en inspelad mp3-fil (Shipholm TTS) – saknas den är appen tyst */
@@ -1389,10 +1411,11 @@ function pressAt(px, py, isTouch) {
   if (inRect(raw, { x: 682, y: 12, w: 82, h: 78 })) { takePhoto(); return; }
   if (inRect(raw, { x: 760, y: 12, w: 76, h: 78 })) {
     G.soundOn = !G.soundOn; saveSound();
+    if (!G.soundOn) sayStop();
     if (G.soundOn) { sfx.pling(); } return;
   }
   if (inRect(raw, { x: 826, y: 12, w: 72, h: 78 })) { G.help = true; sfx.pop(); return; }
-  if (inRect(raw, { x: 894, y: 12, w: 86, h: 78 })) { G.menu = true; sfx.pop(); return; }
+  if (inRect(raw, { x: 894, y: 12, w: 86, h: 78 })) { sayStop(); G.menu = true; sfx.pop(); return; }
   if (dist(raw.x, raw.y, 52, 660) < 46) {
     const sc = SCENES[G.scene];
     if (sc && sc.reset) { sc.reset(); sfx.whoosh(); toast('Börjar om', 900); }
