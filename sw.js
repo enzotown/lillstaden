@@ -1,6 +1,6 @@
 // Offline-cache: appen fungerar efter första besöket, även utan nät.
-const CACHE = 'marre-lillstaden-v8'
-const ASSETS = ["kotten.js", "delad.js", "engine.js", "icon-180.png", "icon-192.png", "icon-32.png", "icon-512.png", "icon.svg", "index.html", "lista.js", "p5.min.js", "rakna.js", "sagor-data.js", "sagor-p3.js", "sagor-p4.js", "sagor-p5.js", "sagor-ui.js", "scen-bageri.js", "scen-bibliotek.js", "scen-bondgard.js", "scen-brand.js", "scen-buss.js", "scen-djur.js", "scen-doktor.js", "scen-fiske.js", "scen-frisor.js", "scen-fritids.js", "scen-park.js", "scen-pizzeria.js", "scen-skola.js", "scen-tand.js", "varv.js"];
+const CACHE = 'marre-lillstaden-v9'
+const ASSETS = ["kotten.js", "kotten/hej-utan.svg", "delad.js", "engine.js", "icon-180.png", "icon-192.png", "icon-32.png", "icon-512.png", "icon.svg", "index.html", "lista.js", "p5.min.js", "rakna.js", "sagor-data.js", "sagor-p3.js", "sagor-p4.js", "sagor-p5.js", "sagor-ui.js", "scen-bageri.js", "scen-bibliotek.js", "scen-bondgard.js", "scen-brand.js", "scen-buss.js", "scen-djur.js", "scen-doktor.js", "scen-fiske.js", "scen-frisor.js", "scen-fritids.js", "scen-park.js", "scen-pizzeria.js", "scen-skola.js", "scen-tand.js", "varv.js"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
