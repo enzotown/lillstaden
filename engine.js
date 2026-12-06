@@ -4,6 +4,16 @@
 // ============================================================
 
 const W = 1000, H = 700;
+
+// Skolappar's snippet (class mode): a day's visit to a place is a round, the day is its level
+const report = (name, value) => window.skolappar?.event(name, value);
+let roundLive = false;
+function roundBegins() {
+  if (roundLive || !VISIT.started || VISIT.finished) return;
+  roundLive = true;
+  report('round_start');
+  report('level', VISIT.step + 1);
+}
 const VIEW = { s: 1, ox: 0, oy: 0 };
 const sx = x => VIEW.ox + x * VIEW.s;
 const sy = y => VIEW.oy + y * VIEW.s;
@@ -438,6 +448,7 @@ function gainStar(n) {
 function openDayDone() {
   VISIT.count = visitLevel().need;
   saveVisit();
+  if (roundLive) { roundLive = false; report('round_done', 100); }
   G.dayDone = { last: VISIT.step >= LADDER.length - 1 };
   G.help = false; G.menu = false; G.album = false;
   sfx.good();
@@ -456,6 +467,7 @@ function startVisit() {
   switchScene(lv.id);
   resetScene(lv.id);
   G.help = true;
+  roundBegins();
 }
 
 function nextVisit() {
@@ -472,6 +484,7 @@ function nextVisit() {
   switchScene(visitLevel().id);
   resetScene(visitLevel().id);
   G.help = true;
+  roundBegins();
 }// ------------------------------------------------------------
 //  partiklar och hjärtan
 // ------------------------------------------------------------
@@ -608,7 +621,7 @@ function setup() {
   textFont('Verdana, Geneva, sans-serif');
   G.soundOn = loadSound();
   if (!VISIT.started) { G.intro = true; G.help = false; }
-  else if (!VISIT.finished) { G.scene = visitLevel().id; G.seen[G.scene] = true; }
+  else if (!VISIT.finished) { G.scene = visitLevel().id; G.seen[G.scene] = true; roundBegins(); }
   G.blinkAt = millis() + 2200;
 }
 function windowResized() { resizeCanvas(windowWidth, windowHeight); layout(); }
@@ -1395,7 +1408,7 @@ function pressAt(px, py, isTouch) {
     if (G.menuRestart && inRect(raw, G.menuRestart)) {
       VISIT.step = 0; VISIT.count = 0; VISIT.finished = false; VISIT.started = true; saveVisit();
       G.menu = false; resetScene(LADDER[0].id); switchScene(LADDER[0].id);
-      resetScene(LADDER[0].id); G.help = true; return;
+      resetScene(LADDER[0].id); G.help = true; roundLive = false; roundBegins(); return;
     }
     for (const r of G.menuRects) {
       if (inRect(raw, r)) {
@@ -1422,7 +1435,7 @@ function pressAt(px, py, isTouch) {
     if (!G.soundOn) sayStop();
     if (G.soundOn) { sfx.pling(); } return;
   }
-  if (inRect(raw, { x: 826, y: 12, w: 72, h: 78 })) { G.help = true; sfx.pop(); return; }
+  if (inRect(raw, { x: 826, y: 12, w: 72, h: 78 })) { G.help = true; sfx.pop(); report('hint'); return; }
   if (inRect(raw, { x: 894, y: 12, w: 86, h: 78 })) { sayStop(); G.menu = true; sfx.pop(); return; }
   if (dist(raw.x, raw.y, 52, 660) < 46) {
     const sc = SCENES[G.scene];
